@@ -11,7 +11,10 @@ Cloudflare Worker for fukuoka.website. One Worker, two jobs:
   Requires the `GEMINI_API_KEY` secret, set in the Cloudflare dashboard
   (Worker → Settings → Variables and Secrets). Never put keys in code.
 
-Production URL: https://assie-agent-relay.apfj.workers.dev/
+Production URL: https://assie-agent-relay.asi-tomoa.workers.dev/
+(the original `apfj` subdomain could not be restored — Cloudflare reported
+it as not available on 2026-12-15 — so callers on fukuoka.website were
+updated to the `asi-tomoa` subdomain)
 
 ## History
 
@@ -29,11 +32,12 @@ Cloudflare dashboard → Workers & Pages → `assie-agent-relay` → Edit code �
 replace all of `worker.js` with this repository's `worker.js` → Deploy.
 Then verify:
 
-- `https://assie-agent-relay.apfj.workers.dev/check?url=https%3A%2F%2Fwww.fukuoka.website`
-  returns JSON with `ok: true`, a score, and 13 items.
+- `https://assie-agent-relay.asi-tomoa.workers.dev/check?url=https%3A%2F%2Fwww.fukuoka.website`
+  returns JSON with `ok: true`, a score, and 13 items
+  (verified 2026-12-15: score 88).
 - https://www.fukuoka.website/pwa checker shows a score for
   `https://www.fukuoka.website`.
 
-If the account's workers.dev subdomain is not `apfj`, either change it back
-in the Cloudflare dashboard or update the callers on fukuoka.website
-(the `/pwa` checker and the chat widget) to the actual subdomain.
+If the account's workers.dev subdomain changes again, update the callers on
+fukuoka.website (the `/pwa` checker and the chat widget) to the actual
+subdomain.
