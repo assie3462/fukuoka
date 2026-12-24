@@ -15,7 +15,7 @@ a{color:var(--green)}header,main,footer{max-width:900px;margin:0 auto;padding:20
 nav{display:flex;gap:10px;flex-wrap:wrap}nav a,nav button{color:#fff;text-decoration:none;font-size:.9rem;border:1px solid transparent;border-radius:999px;padding:6px 14px;background:none;cursor:pointer;font:inherit}nav a:hover,nav button:hover{border-color:var(--green);color:var(--green)}
 h1{font-size:clamp(2.2rem,7vw,4.5rem);line-height:1.05;margin:.4em 0}.green{color:var(--green)}
 .eyebrow{color:var(--green);letter-spacing:.15em;font-size:.75rem}
-.controls{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin:18px 0}@media(max-width:640px){.controls{grid-template-columns:1fr 1fr}.controls input{grid-column:1/-1}}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}@media(max-width:640px){.controls{grid-template-columns:1fr 1fr}.controls input{grid-column:1/-1}}
 input,select{background:#161616;color:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 14px;font-size:1rem}
 input,select{width:100%;min-width:0}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:48px 16px;align-items:start}@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}}
@@ -38,7 +38,6 @@ footer{color:var(--muted);display:flex;justify-content:space-between;flex-wrap:w
 </header>
 <main>
 <div class="controls">
-<input id="q" type="search" placeholder="曲名・ジャンルで検索" aria-label="曲名・ジャンルで検索">
 <select id="genre" aria-label="ジャンルで絞り込む"></select>
 <select id="sort" aria-label="並び替え"><option>新着順</option><option>人気順</option></select>
 </div>
@@ -59,16 +58,13 @@ ${t.plays!=null?`<div class="plays">${t.plays.toLocaleString()} plays on Suno</d
 <div class="player"><iframe title="プレイヤー" data-src="https://suno.com/embed/${esc(t.id)}" allow="autoplay; encrypted-media"></iframe></div>
 </div></article>`}
 function render(){
- const q=document.getElementById('q').value.toLowerCase(),g=genreSel.value,s=document.getElementById('sort').value;
+ const q='',g=genreSel.value,s=document.getElementById('sort').value;
  let shown=tracks.filter(t=>(g==='ジャンル選択'||t.genre===g)&&(`${t.title} ${t.genre} ${(t.tags||[]).join(' ')}`).toLowerCase().includes(q));
  if(s==='人気順')shown=[...shown].sort((a,b)=>(b.plays||0)-(a.plays||0));
  document.getElementById('playlist').innerHTML=shown.filter(t=>t.playlist).map(card).join('');
  document.getElementById('other').innerHTML=shown.filter(t=>!t.playlist).map(card).join('');
- const queue=[...document.querySelectorAll('.player iframe:not([src])')];let qi=0,active=0;
- const loadNext=()=>{while(active<4&&qi<queue.length){const fr=queue[qi++];active++;fr.onload=()=>{active--;loadNext();};fr.src=fr.dataset.src;}};
- loadNext();
 }
-for(const id of ['q','genre','sort'])document.getElementById(id).addEventListener('input',render);
+for(const id of ['genre','sort'])document.getElementById(id).addEventListener('input',render);
 render();
 document.addEventListener('click',e=>{const img=e.target.closest('.card img');if(!img)return;const c=img.closest('.card');const was=c.classList.contains('sel');document.querySelectorAll('.card.sel').forEach(x=>x.classList.remove('sel'));if(!was){c.classList.add('sel');const fr=c.querySelector('iframe');if(fr&&!fr.src)fr.src=fr.dataset.src}});
 </script><script>document.getElementById('shareBtn').addEventListener('click',async()=>{const d={title:document.title,url:location.href};try{if(navigator.share){await navigator.share(d)}else{await navigator.clipboard.writeText(location.href);alert('リンクをコピーしました')}}catch(e){}})</script>
