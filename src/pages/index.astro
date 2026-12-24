@@ -1,50 +1,52 @@
 ---
-import BaseHead from '../components/BaseHead.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+const title = '［ assie, Productions - Fukuoka ．］';
+const description = '福岡から、音楽とWebとAIで未来をカタチに。assie，のオリジナル楽曲と活動の入口です。';
 ---
-
-<!doctype html>
-<html lang="en">
-	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-	</head>
-	<body>
-		<Header />
-		<main>
-			<h1>🧑‍🚀 Hello, Astronaut!</h1>
-			<p>
-				Welcome to the official <a href="https://astro.build/">Astro</a> blog starter template. This
-				template serves as a lightweight, minimally-styled starting point for anyone looking to build
-				a personal website, blog, or portfolio with Astro.
-			</p>
-			<p>
-				This template comes with a few integrations already configured in your
-				<code>astro.config.mjs</code> file. You can customize your setup with
-				<a href="https://astro.build/integrations">Astro Integrations</a> to add tools like Tailwind,
-				React, or Vue to your project.
-			</p>
-			<p>Here are a few ideas on how to get started with the template:</p>
-			<ul>
-				<li>Edit this page in <code>src/pages/index.astro</code></li>
-				<li>Edit the site header items in <code>src/components/Header.astro</code></li>
-				<li>Add your name to the footer in <code>src/components/Footer.astro</code></li>
-				<li>Check out the included blog posts in <code>src/content/blog/</code></li>
-				<li>Customize the blog post page layout in <code>src/layouts/BlogPost.astro</code></li>
-			</ul>
-			<p>
-				Have fun! If you get stuck, remember to <a href="https://docs.astro.build/"
-					>read the docs
-				</a> or <a href="https://astro.build/chat">join us on Discord</a> to ask questions.
-			</p>
-			<p>
-				Looking for a blog template with a bit more personality? Check out <a
-					href="https://github.com/Charca/astro-blog-template"
-					>astro-blog-template
-				</a> by <a href="https://twitter.com/Charca">Maxi Ferreira</a>.
-			</p>
-		</main>
-		<Footer />
-	</body>
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:type" content="website" />
+<style>
+:root{--green:#07B123}
+*{box-sizing:border-box}
+body{margin:0;background:#000;color:#fff;font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN",sans-serif}
+main{max-width:900px;margin:0 auto;padding:48px 20px}
+.eyebrow{color:var(--green);letter-spacing:.18em;font-size:.78rem}
+h1{font-size:clamp(2rem,6.5vw,4rem);line-height:1.15;margin:.35em 0}
+.green{color:var(--green)}
+p.lead{color:#ddd;line-height:1.9;font-size:1.05rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:36px 0}
+.card{display:block;background:#111;border:1px solid #2a2a2a;border-radius:16px;padding:22px;color:#fff;text-decoration:none}
+.card:hover{border-color:var(--green)}
+.card b{font-size:1.15rem}
+.card span{display:block;color:#aaa;margin-top:8px;line-height:1.7;font-size:.92rem}
+.card .go{color:var(--green);margin-top:14px;font-size:.9rem}
+footer{color:#888;border-top:1px solid #222;padding-top:20px;display:flex;gap:18px;flex-wrap:wrap}
+footer a{color:#ccc}
+</style>
+</head>
+<body>
+<main>
+<div class="eyebrow">FUKUOKA / MUSIC / WEB / AI</div>
+<h1>assie ,<br /><span class="green">Productions - Fukuoka .</span></h1>
+<p class="lead">福岡から、音楽とWebとAIで未来をカタチに。<br />誰かが躓いても、皆で助け合えば、苦しい思いしなくて済む。</p>
+<div class="cards">
+<a class="card" href="/songs/"><b>Original Songs .</b><span>オリジナル楽曲、全52曲。ジャンル別に探して、すぐ試聴できます。</span><span class="go">曲を聴く →</span></a>
+<a class="card" href="https://www.fukuoka.website/" target="_blank" rel="noreferrer"><b>fukuoka.website</b><span>公式サイト。事業内容、制作、相談の入口はこちらです。</span><span class="go">公式サイトへ →</span></a>
+<a class="card" href="https://suno.com/@zh0" target="_blank" rel="noreferrer"><b>Suno @zh0</b><span>Sunoで公開中の全曲ページです。</span><span class="go">Sunoへ →</span></a>
+<a class="card" href="https://open.spotify.com/artist/6Gi4tjRi8muGBPRS0td0wM/" target="_blank" rel="noreferrer"><b>Spotify</b><span>Spotifyでも聴けます。</span><span class="go">Spotifyへ →</span></a>
+</div>
+<footer>
+<span>© あっしぃ ,</span>
+<a href="https://x.com/zhkmk" target="_blank" rel="noreferrer">X（各種告知あり）</a>
+<a href="/songs/">#あしソング</a>
+</footer>
+</main>
+</body>
 </html>
