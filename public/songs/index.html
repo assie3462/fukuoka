@@ -34,14 +34,14 @@ footer{color:var(--muted);display:flex;justify-content:space-between;flex-wrap:w
 <div class="eyebrow" style="margin-top:28px">SUNO CREATOR / @ZH0</div>
 <h1>assie ,<br><span class="green">Original Songs .</span></h1>
 <p>気になる一曲、押してみて。公開楽曲を探して、すぐ試聴。</p>
-<p><b>52</b> TRACKS</p></header>
+</header>
 <main>
 <div class="controls">
 <input id="q" type="search" placeholder="曲名・ジャンルで検索" aria-label="曲名・ジャンルで検索">
 <select id="genre" aria-label="ジャンルで絞り込む"></select>
 <select id="sort" aria-label="並び替え"><option>新着順</option><option>人気順</option></select>
 </div>
-<p id="count"></p>
+
 <section><div class="eyebrow">SUNO PLAYLIST</div><h2>◎ Female Vocal Songs（#あしミュージック）</h2><div class="grid" id="playlist"></div></section>
 <section><h2>#あしソング</h2><div class="grid" id="other"></div></section>
 <p style="color:var(--muted)">プロフィールの公開51曲に、指定プレイリスト限定の1曲を加えた全52曲。</p>
@@ -61,7 +61,6 @@ function render(){
  const q=document.getElementById('q').value.toLowerCase(),g=genreSel.value,s=document.getElementById('sort').value;
  let shown=tracks.filter(t=>(g==='ジャンル選択'||t.genre===g)&&(`${t.title} ${t.genre} ${(t.tags||[]).join(' ')}`).toLowerCase().includes(q));
  if(s==='人気順')shown=[...shown].sort((a,b)=>(b.plays||0)-(a.plays||0));
- document.getElementById('count').textContent=shown.length+' TRACKS SHOWN';
  document.getElementById('playlist').innerHTML=shown.filter(t=>t.playlist).map(card).join('');
  document.getElementById('other').innerHTML=shown.filter(t=>!t.playlist).map(card).join('');
  const queue=[...document.querySelectorAll('.player iframe:not([src])')];let qi=0,active=0;
