@@ -70,3 +70,4 @@ render();
 document.addEventListener('click',e=>{const img=e.target.closest('.card img');if(!img)return;const c=img.closest('.card');const was=c.classList.contains('sel');document.querySelectorAll('.card.sel').forEach(x=>x.classList.remove('sel'));if(!was){c.classList.add('sel');const fr=c.querySelector('iframe');if(fr&&!fr.src)fr.src=fr.dataset.src}});
 </script><script>document.getElementById('shareBtn').addEventListener('click',async()=>{const d={title:document.title,url:location.href};try{if(navigator.share){await navigator.share(d)}else{await navigator.clipboard.writeText(location.href);alert('リンクをコピーしました')}}catch(e){}})</script>
 </body></html>
+
